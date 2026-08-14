@@ -1,6 +1,6 @@
 {
   "verbose": true,
-  "ignore": ["*.test.js", "**/fixtures/**"],
+  "ignore": ["*.test.js", "*.test.ts", "**/fixtures/**"],
   "execMap": {
     "ts": "ts-node"
   }
