@@ -132,3 +132,13 @@ yarn test
 ```
 
 58 unit tests covering the settings entity, DAL, both controllers, the connection helper and the paginated events controller. Controllers and DALs receive their dependencies as parameters, so the tests use plain doubles — no module mocking and no running database.
+
+## Possible improvements
+
+Things worth doing next, left out to keep this change focused:
+
+- **Error handling.** Controllers are `async` and Express 4 does not catch rejected promises, so a database failure at request time takes the process down instead of answering `500`. An async wrapper plus an error middleware would close it.
+- **Entities do not match the rows.** `Ticket.eventId` and `Event.createdAt` / `updatedAt` come back from knex as `event_id`, `created_at` and `updated_at`: the interfaces describe a shape that does not exist at runtime. Either map the columns or align the types.
+- **`/events` answers any method.** It is registered with `app.use`, so `DELETE /events` returns the list. `app.get` would scope it.
+- **Seeding is slow.** The seed inserts 50,000 tickets one row at a time; batching would bring it down to seconds.
+- **Integration tests.** The suite is unit level and uses doubles for knex and Mongo, so the queries themselves are never executed. A few tests against the Docker containers would cover them.
